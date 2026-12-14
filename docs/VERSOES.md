@@ -3,13 +3,13 @@
 O que vale é a versão do **sistema** (Fire OS / Android SDK), não o nome comercial: o mesmo modelo recebe
 atualizações ao longo dos anos. O `01-diagnostico.sh` mostra a sua.
 
-| Fire OS | Base Android (SDK) | Limpeza | Tailscale | DNS privado | Observações |
-|---|---|---|---|---|---|
-| 5.x | 5.1 (22) | ✅ | ❌ | ❌ | Aparelhos de 2014–2017. "Opções do desenvolvedor" ficam direto no menu. Sem `cmd package`: o script assume `com.amazon.tv.launcher`. |
-| 6.x | 7.1 (25) | ✅ | ❌ | ❌ | O app atual do Tailscale exige Android 8. Para filtrar DNS, configure o NextDNS **no roteador**. |
-| 7.x | 9 (28) | ✅ | ✅ | ✅ | **Versão testada** (Fire TV Stick 3ª geração, Fire OS 7.7.1.8). Opções do desenvolvedor ocultas: 7 cliques no nome do aparelho em "Sobre". |
-| 8.x | 11 (30) | ✅ | ✅ | ✅ | Mesma lógica. Alguns nomes de pacotes mudam: use a descoberta (AGENTS.md §3). |
-| Vega OS | — (Linux) | ❌ | ❌ | ❌ | Aparelhos novos da Amazon sem apps Android nem ADB tradicional. Fora do escopo. |
+| Fire OS | Base Android (SDK) | Limpeza | Tailscale | Observações |
+|---|---|---|---|---|
+| 5.x | 5.1 (22) | ✅ | ❌ | Aparelhos de 2014–2017. "Opções do desenvolvedor" ficam direto no menu. Sem `cmd package`: o script assume `com.amazon.tv.launcher`. |
+| 6.x | 7.1 (25) | ✅ | ❌ | O app atual do Tailscale exige Android 8. Filtro de DNS: só no roteador. |
+| 7.x | 9 (28) | ✅ | ✅ | **Versão testada** (Fire TV Stick 3ª geração, Fire OS 7.7.1.8). Opções do desenvolvedor ocultas: 7 cliques no nome do aparelho em "Sobre". |
+| 8.x | 11 (30) | ✅ | ✅ | Mesma lógica. Alguns nomes de pacotes mudam: use a descoberta (AGENTS.md §3). |
+| Vega OS | — (Linux) | ❌ | ❌ | Aparelhos novos da Amazon sem apps Android nem ADB tradicional. Fora do escopo. |
 
 ## Diferenças que importam
 

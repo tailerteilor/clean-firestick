@@ -24,7 +24,7 @@ echo "| VPN sempre ativa | app=$(A settings get secure always_on_vpn_app) bloque
 echo
 echo "## Compatibilidade"
 [ "$S" -ge 26 ] && echo "- ✅ Tailscale (acesso remoto): compatível" || echo "- ❌ Tailscale: exige Android 8+ (SDK 26). Este aparelho só faz a limpeza local."
-[ "$S" -ge 28 ] && echo "- ✅ DNS privado (NextDNS): compatível" || echo "- ❌ DNS privado: exige Android 9+ (SDK 28). Use o DNS no roteador."
+[ "$(A settings get global private_dns_mode)" = hostname ] && echo "- ⚠️ DNS privado LIGADO: após queda de energia pode deixar a TV sem internet. Recomendado desligar (filtro de DNS só no roteador)."
 echo
 echo "## Apps instalados pelo usuário (uso registrado pelo sistema)"
 echo "| Pacote | Tempo em uso (último ano*) | Último uso | Atualizado em |"; echo "|---|---|---|---|"

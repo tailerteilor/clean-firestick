@@ -41,7 +41,7 @@ O resto desta página é para quem quer entender como funciona ou fazer à mão.
 | 🔍 **Diagnóstico** | Mostra modelo, memória, disco, quais apps são realmente usados e o que está pesando. Só lê, não muda nada. |
 | 🧹 **Limpeza** | Desativa propaganda, rastreamento, tutoriais e serviços inúteis da Amazon e desinstala apps esquecidos. **Mais memória livre = menos apps travando.** |
 | 🌍 **Acesso remoto** *(opcional)* | Com o [Tailscale](https://tailscale.com) (grátis), você reinicia apps, instala atualizações e vê a tela da TV **de qualquer lugar**. |
-| 🛡️ **Filtro de DNS** *(opcional)* | Com o [NextDNS](https://nextdns.io) (grátis), bloqueia endereços de propaganda e de atualização da Amazon. |
+| 🛡️ **Filtro de DNS** *(opcional)* | Quer bloquear propaganda e atualizações com [NextDNS](https://nextdns.io) ou AdGuard? Configure **no roteador**, nunca no Fire Stick ([por quê](#-perguntas-frequentes)). |
 | ♻️ **Persistência** *(opcional)* | Uma verificação diária confere se tudo continua como você deixou e reaplica sozinha o que uma atualização tiver desfeito. |
 | ↩️ **Desfazer** | Tudo tem backup e volta com um comando. |
 
@@ -100,7 +100,6 @@ FIRETV=192.168.0.50 ./scripts/00-conectar.sh   # na TV: "Sempre permitir deste c
 ./scripts/01-diagnostico.sh                     # só lê: gera o relatório
 ./scripts/02-limpar.sh                          # menu: você escolhe o que desativar/desinstalar
 ./scripts/03-tailscale.sh                       # (nível 2) acesso remoto
-./scripts/04-dns.sh SEU_ID_NEXTDNS              # (opcional) filtro de DNS
 ./servidor/enviar.sh usuario@servidor           # (nível 3) verificação diária automática
 ```
 
@@ -126,20 +125,20 @@ Quer só ver o que aconteceria? `./scripts/02-limpar.sh --todas --simular`
 - **Lista de proteção:** [`catalogo/nunca-mexer.txt`](catalogo/nunca-mexer.txt) impede tocar na tela inicial, no controle remoto, na conta Amazon, no teclado, na Appstore, na internet e em bibliotecas compartilhadas.
 - **Um grupo por vez, com teste:** depois de cada grupo o script volta à tela inicial e confere se há travamentos. Se algo der errado, **reativa o grupo sozinho e para**.
 - **Backup antes de tudo** em `~/.clean-firestick/backups/`.
-- **A internet da TV nunca depende do Tailscale:** a "VPN sempre ativa" fica **sem bloqueio**. E se o DNS novo falhar no teste, ele volta sozinho ao anterior.
+- **A internet da TV nunca depende do Tailscale:** a "VPN sempre ativa" fica **sem bloqueio**.
 - Detalhes em [`docs/SEGURANCA.md`](docs/SEGURANCA.md).
 
 ## 📟 Funciona no meu modelo?
 
 O diagnóstico detecta sozinho. Resumo (detalhes em [`docs/VERSOES.md`](docs/VERSOES.md)):
 
-| Fire OS | Android | Limpeza | Acesso remoto (Tailscale) | DNS privado |
-|---|---|---|---|---|
-| 5.x | 5.1 | ✅ | ❌ | ❌ use o DNS no roteador |
-| 6.x | 7.1 | ✅ | ❌ | ❌ use o DNS no roteador |
-| 7.x | 9 | ✅ **testado** | ✅ | ✅ |
-| 8.x | 11 | ✅ | ✅ | ✅ |
-| Vega OS | — | ❌ não roda apps Android, fora do escopo | | |
+| Fire OS | Android | Limpeza | Acesso remoto (Tailscale) |
+|---|---|---|---|
+| 5.x | 5.1 | ✅ | ❌ |
+| 6.x | 7.1 | ✅ | ❌ |
+| 7.x | 9 | ✅ **testado** | ✅ |
+| 8.x | 11 | ✅ | ✅ |
+| Vega OS | — | ❌ não roda apps Android, fora do escopo | |
 
 ## ❓ Perguntas frequentes
 
@@ -150,7 +149,7 @@ O diagnóstico detecta sozinho. Resumo (detalhes em [`docs/VERSOES.md`](docs/VER
 
 <details><summary><b>Dá para bloquear as atualizações do Fire OS?</b></summary>
 
-Sem root, não completamente: o serviço principal de atualização é protegido pela Amazon. Dá para **desativar a instalação forçada** (categoria `atualizacao-forcada`) e **filtrar no DNS** os endereços de atualização. Mantenha um backup dos APKs importantes.
+Sem root, não completamente: o serviço principal de atualização é protegido pela Amazon. Dá para **desativar a instalação forçada** (categoria `atualizacao-forcada`) e **filtrar no DNS do roteador** os endereços de atualização. Mantenha um backup dos APKs importantes.
 </details>
 
 <details><summary><b>Vou perder o acesso remoto se a TV reiniciar ou faltar luz?</b></summary>
@@ -158,9 +157,17 @@ Sem root, não completamente: o serviço principal de atualização é protegido
 Não. O Tailscale fica como "VPN sempre ativa" e volta sozinho ao ligar. Só some se a TV ficar sem internet ou fora da tomada.
 </details>
 
+<details><summary><b>Por que não configurar o NextDNS/AdGuard direto no Fire Stick?</b></summary>
+
+Testamos e **não recomendamos**. O "DNS privado" do Android usa conexão criptografada, que depende do relógio certo.
+O Fire Stick não tem bateria de relógio: depois de uma **queda de energia** ele liga com a hora errada, a conexão com o DNS
+falha e, sem DNS, ele não consegue acertar a hora. Resultado: **a TV fica sem internet em todos os apps** até alguém mexer.
+No **roteador** esse problema não existe e o filtro vale para a casa toda.
+</details>
+
 <details><summary><b>Preciso pagar alguma coisa?</b></summary>
 
-Não. Tailscale e NextDNS têm planos gratuitos suficientes. Servidor é opcional: um Raspberry Pi em casa ou o plano gratuito de nuvens como a Oracle Cloud servem.
+Não. O plano gratuito do Tailscale é suficiente. Servidor é opcional: um Raspberry Pi em casa ou o plano gratuito de nuvens como a Oracle Cloud servem.
 </details>
 
 <details><summary><b>Isso ajuda a usar apps de IPTV pirata?</b></summary>

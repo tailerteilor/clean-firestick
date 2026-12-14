@@ -16,7 +16,8 @@ Escreva para o usuário no idioma dele (padrão: português do Brasil), em frase
 3. **Nunca** toque nos pacotes de `catalogo/nunca-mexer.txt`. Os scripts já recusam; não contorne (nada de `pm` manual para burlar).
 4. **Nunca** rode: `adb usb`, `adb tcpip`, `adb root`, `pm uninstall` em app de sistema, `pm clear` (apaga logins),
    restauração de fábrica, desbloqueio de bootloader/root, `settings put secure always_on_vpn_lockdown 1`
-   (deixa a TV sem internet se a VPN cair).
+   (deixa a TV sem internet se a VPN cair) e **`private_dns_mode hostname`** (DNS privado: depois de uma queda de
+   energia o relógio volta errado, o DNS criptografado falha e a TV fica sem internet; ver Fase 5).
 5. **Desativar (`pm disable-user`), não remover**, app de sistema. Remover sem root não libera espaço e é mais arriscado.
    Apps instalados pelo usuário podem ser desinstalados, **com backup do APK** (o script faz).
 6. **Um grupo por vez, testando a tela inicial** (o `02-limpar.sh` faz isso e reverte sozinho). Pacotes fora do catálogo:
@@ -69,7 +70,8 @@ Depois: `FIRETV=<ip> ./scripts/00-conectar.sh`. Avise **antes**:
 - memória livre (abaixo de ~300 MB num aparelho de 1 GB = apps travando);
 - quais apps a pessoa **realmente usa** (coluna de uso) e quais estão esquecidos;
 - o que do catálogo está ativo; candidatos não catalogados;
-- compatibilidade (Tailscale exige SDK ≥ 26; DNS privado exige SDK ≥ 28).
+- compatibilidade (Tailscale exige SDK ≥ 26);
+- se o DNS privado estiver ligado (`modo=hostname`), recomende desligar (Fase 5).
 
 Se o aparelho é de outra versão e o catálogo encontra pouco: veja a §3 (descoberta).
 
@@ -116,12 +118,16 @@ O script espera o IP 100.x, ativa "VPN sempre ativa" **sem bloqueio** e salva o 
 
 Teste o remoto (de um computador com Tailscale): `FIRETV=<ip-100.x> ./scripts/firetv.sh status`.
 
-### Fase 5 — Filtro de DNS (NextDNS) ⛔ PORTÃO (opcional)
+### Fase 5 — Filtro de DNS: só no roteador (opcional)
 
-Só se SDK ≥ 28. Peça que crie um **perfil próprio para a TV** em nextdns.io (não reutilize o do celular)
-e informe o **ID** (6 caracteres, aba Setup). `./scripts/04-dns.sh <ID>`: testa e reverte sozinho se a internet falhar.
-Depois oriente a Denylist (o script imprime a sugestão) e a revisar os Logs depois de 1–2 dias. Nunca bloqueie
-domínios genéricos da Amazon sem olhar os logs: a Appstore e o Prime Video também usam a Amazon.
+**Não configure DNS privado (NextDNS/AdGuard via `private_dns_mode`) no Fire Stick.** Foi testado e causa perda total
+de internet: o Fire Stick não tem bateria de relógio; após falta de energia liga com a hora errada, o TLS do DNS privado
+falha e, sem DNS, a hora não sincroniza (ciclo sem saída). Um reinício por comando não reproduz o problema, por isso ele
+passa despercebido em testes rápidos.
+
+Se o usuário quiser filtrar propaganda/atualizações: oriente a configurar o NextDNS/AdGuard **no roteador** (cada roteador
+tem uma tela diferente; peça o modelo e guie pelo manual dele). Se o diagnóstico mostrar o DNS privado ligado, recomende desligar:
+`adb -s <ip>:5555 shell settings put global private_dns_mode off`.
 
 ### Fase 6 — Servidor (persistência) ⛔ PORTÃO (só se ele tiver servidor)
 
@@ -162,7 +168,7 @@ Versão sem `cmd package` (Fire OS 5): o script usa `com.amazon.tv.launcher` com
 | `unauthorized` | O usuário precisa aceitar o aviso na TV. Rode `00-conectar.sh` de novo para o aviso reaparecer. |
 | `offline` depois de a TV reiniciar | `conectar` já faz `kill-server` e reconecta. Se persistir, `adb kill-server` e tente de novo. |
 | Tela inicial estranha depois de desativar | O script reverte o grupo sozinho. Se não, `./scripts/desfazer.sh --pacote <pkg>`. |
-| TV sem internet depois do DNS | `./scripts/04-dns.sh --desligar` (pela rede local, que não depende de DNS). |
+| TV sem internet em todos os apps ("Unable to resolve host") | Quase sempre DNS privado ligado. Pela rede local: `adb shell settings put global private_dns_mode off`. |
 | Tailscale não volta depois de reiniciar | Confira `settings get secure always_on_vpn_app`. Peça para abrir o app Tailscale na TV uma vez. |
 | Prints pretos | Apps com DRM (Netflix etc.) bloqueiam captura. Normal. Confira pelo `firetv.sh status`. |
 
@@ -171,7 +177,7 @@ Versão sem `cmd package` (Fire OS 5): o script usa `com.amazon.tv.launcher` com
 | Caminho | Função |
 |---|---|
 | `scripts/lib.sh` | funções comuns: conexão com recuperação, proteção, perguntas, estado |
-| `scripts/00…04-*.sh` | etapas, em ordem |
+| `scripts/00…03-*.sh` | etapas, em ordem |
 | `scripts/firetv.sh` | manutenção do dia a dia |
 | `scripts/tela.sh` | prints e toques para o agente operar a TV |
 | `scripts/garantir-estado.sh` | confere e reaplica `~/.clean-firestick/estado.conf` |

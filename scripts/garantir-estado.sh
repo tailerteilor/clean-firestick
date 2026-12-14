@@ -28,6 +28,7 @@ while read -r tipo a b c; do
       if grep -qx "$a" <<<"$HAB"; then
         r=$(A pm disable-user --user 0 "$a" | head -1); echo "CORRIGIDO: $a tinha voltado -> ${r:-erro}"; n=$((n+1)); fi ;;
     setting)
+      [ "$b" = private_dns_mode ] && [ "$c" = hostname ] && { echo "IGNORADO: DNS privado não é reaplicado (risco de TV sem internet)"; continue; }
       atual=$(A settings get "$a" "$b")
       if [ "$atual" != "$c" ]; then A settings put "$a" "$b" "$c"; echo "CORRIGIDO: $a/$b era '$atual' -> '$c'"; n=$((n+1)); fi ;;
   esac
