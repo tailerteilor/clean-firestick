@@ -29,7 +29,7 @@ case "$c" in
   apps)    A pm list packages -3 | sed 's/package://' | sort;;
   abrir)   abrir "${1:?pacote}";;
   reiniciar-app) A am force-stop "${1:?pacote}"; sleep 1; abrir "$1"; ok "reaberto: $1";;
-  instalar) [ -f "${1:-}" ] || { erro "uso: $0 instalar arquivo.apk"; exit 1; }; timeout 600 adb -s "$T" install -r "$1";;
+  instalar) [ -f "${1:-}" ] || { erro "uso: $0 instalar arquivo.apk"; exit 1; }; timeout 600 adb -s "$T" install -r "$(lp "$1")";;
   inicio)  A input keyevent KEYCODE_HOME;;
   reboot)  timeout 20 adb -s "$T" reboot; ok "reiniciando… volte em 1–2 min";;
   print)   f="print-$(date +%Y%m%d-%H%M%S).png"; timeout 30 adb -s "$T" exec-out screencap -p > "$f"; ok "salvo: $f";;

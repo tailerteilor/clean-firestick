@@ -119,8 +119,10 @@ for p in ${DESINST//,/ }; do
   instalado "$p" || continue
   [ "$SIMULAR" = 1 ] && { echo "  (simulação) desinstalaria $p (com backup do APK)"; continue; }
   d="$CF_DIR/backups/apks/$p"; mkdir -p "$d"
-  for f in $(A pm path "$p" | sed 's/package://'); do timeout 180 adb -s "$T" pull "$f" "$d/" >/dev/null 2>&1; done
+  for f in $(A pm path "$p" | sed 's/package://'); do timeout 180 adb -s "$T" pull "$f" "$(lp "$d")/" >/dev/null 2>&1; done
   A dumpsys package "$p" | grep -m1 versionName | sed 's/.*=//' > "$d/versao.txt"
+  # segurança: sem cópia do APK, não desinstala
+  if ! ls "$d"/*.apk >/dev/null 2>&1; then erro "não consegui copiar o APK de $p — NÃO desinstalado"; continue; fi
   r=$(timeout 60 adb -s "$T" uninstall "$p" 2>&1 | tail -1)
   [ "$r" = Success ] && { ok "desinstalado: $p (APK guardado em $d)"; log "desinstalado $p"; } || aviso "não desinstalou $p: $r"
 done

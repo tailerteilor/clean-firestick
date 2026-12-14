@@ -14,7 +14,8 @@ case "${1:-}" in
   --reinstalar)
     p="${2:?pacote}"; d="$CF_DIR/backups/apks/$p"; ls "$d"/*.apk >/dev/null 2>&1 || { erro "sem backup em $d"; exit 1; }
     n=$(ls "$d"/*.apk | wc -l)
-    if [ "$n" = 1 ]; then timeout 600 adb -s "$T" install -r "$d"/*.apk; else timeout 600 adb -s "$T" install-multiple -r "$d"/*.apk; fi;;
+    apks=(); for f in "$d"/*.apk; do apks+=("$(lp "$f")"); done
+    if [ "$n" = 1 ]; then timeout 600 adb -s "$T" install -r "${apks[0]}"; else timeout 600 adb -s "$T" install-multiple -r "${apks[@]}"; fi;;
   --tudo)
     confirmar "Reativar TODOS os apps desativados e desligar DNS privado e VPN sempre ativa?" || exit 0
     grep '^desativar ' "$ESTADO" 2>/dev/null | awk '{print $2}' | while read -r p; do A pm enable "$p" >/dev/null && ok "reativado $p"; done

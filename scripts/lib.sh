@@ -22,6 +22,11 @@ erro()  { printf '\033[31m✖ %s\033[0m\n' "$*" >&2; }
 passo() { printf '\n\033[1;36m▶ %s\033[0m\n' "$*"; }
 log()   { echo "$(date '+%F %T') $*" >> "$CF_DIR/historico.log"; }
 
+# ---------- caminhos locais ----------
+# lp <caminho>  -> caminho que o adb entende. No Git Bash (Windows) o adb.exe não aceita /c/... nem /tmp/...
+#                 (e MSYS_NO_PATHCONV=1 desliga a conversão automática), então converte com cygpath.
+lp() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }
+
 # ---------- ADB ----------
 # A <cmd...>  -> roda no shell do Fire Stick. stdin fechado (não engole loops), sem \r.
 A() { timeout 40 adb -s "$T" shell "$@" </dev/null 2>/dev/null | tr -d '\r'; }

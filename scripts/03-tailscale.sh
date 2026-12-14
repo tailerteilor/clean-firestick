@@ -23,7 +23,7 @@ else
   OBT=$( (sha256sum "$D/ts.apk" 2>/dev/null || shasum -a 256 "$D/ts.apk") | awk '{print $1}')
   [ "$ESP" = "$OBT" ] || { erro "Checksum NÃO confere — abortado por segurança."; exit 1; }
   ok "$NOME baixado, SHA-256 conferido"
-  timeout 300 adb -s "$T" install -r "$D/ts.apk" | tail -1; rm -rf "$D"
+  timeout 300 adb -s "$T" install -r "$(lp "$D/ts.apk")" | tail -1; rm -rf "$D"
   instalado $PKG || { erro "Instalação falhou."; exit 1; }
   ok "Tailscale instalado"
 fi
