@@ -1,0 +1,10 @@
+# dados pessoais e backups nunca entram no repositório
+*.apk
+adbkey*
+servidor/_envio/
+print-*.png
+tela-*.png
+relatorio-*.md
+backups/
+*.log
+.clean-firestick/

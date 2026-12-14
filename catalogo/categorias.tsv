@@ -1,0 +1,29 @@
+# categoria	pacote	o que faz	o que se perde ao desativar
+# Testado em Fire TV Stick 3ª geração (Fire OS 7.7.1.8). Em outras versões, pacotes ausentes são ignorados
+# e os scripts testam a tela inicial a cada grupo, revertendo sozinhos se algo der errado.
+propaganda	com.amazon.shoptv.client	Compras na TV	vitrine de compras da Amazon
+propaganda	com.amazon.shoptv.firetv.client	Compras na TV	vitrine de compras da Amazon
+propaganda	com.amazon.sneakpeek	Prévias/propagandas na tela inicial	prévias promocionais
+propaganda	com.amazon.kso.blackbird	Ofertas especiais (anúncios)	anúncios de ofertas
+propaganda	com.amazon.ftvads.deeplinking	Links de anúncios	nada (costuma ser protegido)
+rastreamento	com.amazon.tv.acr	Reconhece o que passa na tela (ACR)	nada visível
+rastreamento	com.amazon.tv.fw.metrics	Métricas do sistema	nada visível
+rastreamento	com.amazon.wirelessmetrics.service	Métricas de Wi-Fi	nada visível
+rastreamento	com.amazon.dp.logger	Registro de uso	nada visível
+tutoriais	com.amazon.tmm.tutorial	Tutorial inicial	telas de ajuda
+tutoriais	com.amazon.storm.lightning.tutorial	Tutorial do controle	telas de ajuda
+tutoriais	com.amazon.tv.releasenotes	Novidades da versão	aviso "o que há de novo"
+tutoriais	com.amazon.tv.easyupgrade	Ofertas de troca de aparelho	propaganda de aparelho novo
+sem-uso-regional	com.amazon.minitv.android.app	Amazon miniTV (Índia)	nada fora da Índia
+sem-uso-regional	com.amazon.gamehub	Central de jogos	aba de jogos
+casa-inteligente	com.amazon.tv.matter	Casa inteligente (Matter)	controlar lâmpadas/tomadas pela TV
+casa-inteligente	com.amazon.tv.mattercohost	Casa inteligente (Matter)	controlar lâmpadas/tomadas pela TV
+alexa-multicomodo	com.amazon.whad	Áudio em vários cômodos	tocar música em vários Echos juntos
+alexa-multicomodo	com.amazon.whasettings	Áudio em vários cômodos	idem
+alexa-multicomodo	com.amazon.wha.mediabrowserservice	Áudio em vários cômodos	idem
+alexa-multicomodo	com.amazon.spotify.mediabrowserservice	Spotify via Alexa	pedir Spotify por voz
+fotos-musica	com.amazon.bueller.photos	Amazon Photos / fotos na proteção de tela	fotos da Amazon no descanso de tela
+fotos-musica	com.amazon.bueller.music	Amazon Music na proteção de tela	música no descanso de tela
+tv-ao-vivo	com.amazon.tv.livetv	Integração de TV ao vivo	aba/guia de canais ao vivo da Amazon
+atualizacao-forcada	com.amazon.tv.forcedotaupdater.v2	Força instalar atualização (trava a tela)	nada (o sistema ainda atualiza, só não força)
+atualizacao-forcada	com.amazon.tv.forcedotaupdater	Força instalar atualização (versões antigas)	idem

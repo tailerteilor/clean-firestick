@@ -1,0 +1,42 @@
+# Pacotes que NUNCA devem ser desativados ou removidos (uma regex por linha, casa o nome inteiro).
+# Mexer nestes pode deixar a TV sem tela inicial, sem controle remoto, sem conta Amazon ou sem internet.
+# Os scripts se recusam a tocá-los. Agentes de IA: não contornem esta lista.
+
+android
+com\.android\.systemui
+com\.android\.settings
+com\.android\.shell
+com\.android\.packageinstaller
+com\.android\.providers\..*
+com\.android\.bluetooth
+com\.android\.vpndialogs
+com\.android\.externalstorage
+com\.android\.keychain
+com\.android\.defcontainer
+com\.android\.webview
+com\.amazon\.webview\..*
+com\.amazon\.tv\.launcher
+com\.amazon\.firehomestarter
+com\.amazon\.tv\.settings.*
+com\.amazon\.device\.settings.*
+com\.amazon\.tv\.oobe
+com\.amazon\.tv\.ime
+com\.amazon\.tv\.keypolicymanager
+com\.amazon\.tv\.quicksettings.*
+com\.amazon\.fireinputdevices
+com\.amazon\.device\.bluetooth.*
+com\.amazon\.device\.blepa
+com\.amazon\.dcp.*
+com\.amazon\.identity\..*
+com\.amazon\.tcomm.*
+com\.amazon\.venezia
+com\.amazon\.android\.marketplace
+com\.amazon\.device\.software\.ota.*
+com\.amazon\.connectivitycontroller
+com\.amazon\.net\..*
+com\.amazon\.wifilocker
+amazon\.fireos
+com\.tailscale\.ipn
+# bibliotecas compartilhadas: desativar uma derruba vários apps
+.*\.(api|sdk|library|contracts)(\..*)?
+.*\.framework\..*
