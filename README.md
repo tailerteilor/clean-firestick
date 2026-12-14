@@ -2,7 +2,7 @@
 
 # 🧹📺 Clean Fire Stick
 
-**Deixe o Fire TV Stick mais leve, sem propaganda e com manutenção a distância — sem root e sem risco de "brickar".**
+**Deixe o Fire TV Stick mais leve, sem propaganda e com manutenção a distância — sem root e com proteções para não danificar o aparelho.**
 
 Feito para a TV dos pais e avós: quando o app trava, você resolve de onde estiver.
 

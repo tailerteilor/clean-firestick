@@ -1,4 +1,4 @@
-# Segurança: como o Clean Fire Stick evita "brickar" o aparelho
+# Segurança: as proteções para não danificar o aparelho
 
 ## Camadas de proteção
 
