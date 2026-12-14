@@ -33,7 +33,7 @@ Este projeto foi escrito para ser **executado por um assistente de IA com acesso
 
 Cole isto no seu assistente:
 
-> Clone este repositório e siga o AGENTS.md para limpar e configurar o meu Fire TV Stick: **[link deste repositório]**
+> Clone este repositório e siga o AGENTS.md para limpar e configurar o meu Fire TV Stick: **https://github.com/tailerteilor/clean-firestick**
 > Peça minha autorização antes de qualquer alteração e me guie passo a passo quando eu precisar fazer algo na TV.
 
 Pronto. O resto deste README é para quem quer entender ou fazer à mão.
@@ -84,7 +84,7 @@ Existem **três níveis**. Escolha o seu, todos usam os mesmos scripts:
 ### 3. Rodar, na ordem
 
 ```bash
-git clone <link deste repositório> && cd clean-firestick
+git clone https://github.com/tailerteilor/clean-firestick.git && cd clean-firestick
 
 FIRETV=192.168.0.50 ./scripts/00-conectar.sh   # na TV: "Sempre permitir deste computador" → OK
 ./scripts/01-diagnostico.sh                     # só lê: gera o relatório
