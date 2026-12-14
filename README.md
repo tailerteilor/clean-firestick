@@ -16,6 +16,24 @@ Feito para a TV dos pais e avós: quando o app trava, você resolve de onde esti
 
 ---
 
+## 🚀 Comece aqui: copie e cole no seu assistente de IA
+
+> [!TIP]
+> **Você não precisa saber programar.** Abra um assistente de IA que tenha acesso ao terminal do seu computador
+> (Claude Code, Cursor, Copilot Agent, Codex…), clique no botão de copiar do quadro abaixo e cole lá.
+
+```text
+Clone o repositório https://github.com/tailerteilor/clean-firestick e siga o AGENTS.md
+para limpar e configurar o meu Fire TV Stick.
+Peça minha autorização antes de qualquer alteração e me guie passo a passo
+sempre que eu precisar fazer algo na TV.
+```
+
+A IA cuida de toda a parte técnica e **só chama você para um clique na TV ou para autorizar uma etapa**.
+O resto desta página é para quem quer entender como funciona ou fazer à mão.
+
+---
+
 ## ✨ O que ele faz
 
 | | |
@@ -27,16 +45,8 @@ Feito para a TV dos pais e avós: quando o app trava, você resolve de onde esti
 | ♻️ **Persistência** *(opcional)* | Uma verificação diária confere se tudo continua como você deixou e reaplica sozinha o que uma atualização tiver desfeito. |
 | ↩️ **Desfazer** | Tudo tem backup e volta com um comando. |
 
-## 🤖 Jeito mais fácil: deixe uma IA fazer por você
-
-Este projeto foi escrito para ser **executado por um assistente de IA com acesso ao terminal** (Claude Code, Cursor, Copilot Agent, Codex…). A IA lê as regras do [`AGENTS.md`](AGENTS.md), faz todo o trabalho técnico e **só pede a sua ajuda quando precisa de um clique na TV ou de uma autorização**.
-
-Cole isto no seu assistente:
-
-> Clone este repositório e siga o AGENTS.md para limpar e configurar o meu Fire TV Stick: **https://github.com/tailerteilor/clean-firestick**
-> Peça minha autorização antes de qualquer alteração e me guie passo a passo quando eu precisar fazer algo na TV.
-
-Pronto. O resto deste README é para quem quer entender ou fazer à mão.
+> 🤖 **Como a IA trabalha:** ela segue as regras do [`AGENTS.md`](AGENTS.md): primeiro só lê o aparelho, depois mostra um
+> menu do que dá para limpar, pede o seu "sim" antes de cada etapa e sabe desfazer tudo.
 
 ---
 
